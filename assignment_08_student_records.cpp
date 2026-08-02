@@ -83,3 +83,144 @@
 #include <iomanip>
 using namespace std;
 
+struct Student
+{
+    string fullName;
+    int studentId;
+    vector<double> assessmentScores;
+};
+
+double calculateAverage(vector<double> scoreList)
+{
+    double total = 0;
+
+    for (int i = 0; i < scoreList.size(); i++)
+    {
+        total += scoreList[i];
+    }
+
+    return total / scoreList.size();
+}
+
+void addStudent(vector<Student>& studentRecords)
+{
+    Student newStudent;
+
+    cout << "Student name: ";
+    cin.ignore();
+    getline(cin, newStudent.fullName);
+
+    cout << "Student ID: ";
+    cin >> newStudent.studentId;
+
+    int scoreCount;
+
+    cout << "How many scores? ";
+    cin >> scoreCount;
+
+    for (int i = 0; i < scoreCount; i++)
+    {
+        double scoreValue;
+
+        cout << "Enter score " << i + 1 << ": ";
+        cin >> scoreValue;
+
+        newStudent.assessmentScores.push_back(scoreValue);
+    }
+
+    studentRecords.push_back(newStudent);
+
+    cout << "Student \"" << newStudent.fullName << "\" added successfully." << endl;
+}
+
+void displayStudents(vector<Student>& studentRecords)
+{
+    if (studentRecords.empty())
+    {
+        cout << "No students have been added yet." << endl;
+        return;
+    }
+
+    cout << fixed << setprecision(2);
+
+    for (int i = 0; i < studentRecords.size(); i++)
+    {
+        cout << "\nName: " << studentRecords[i].fullName << endl;
+        cout << "ID: " << studentRecords[i].studentId << endl;
+        cout << "Scores: ";
+
+        for (int j = 0; j < studentRecords[i].assessmentScores.size(); j++)
+        {
+            cout << studentRecords[i].assessmentScores[j] << " ";
+        }
+
+        cout << endl;
+        cout << "Average: " << calculateAverage(studentRecords[i].assessmentScores) << endl;
+    }
+}
+
+void calculateStudentAverage(vector<Student>& studentRecords)
+{
+    int targetId;
+
+    cout << "Enter student ID: ";
+    cin >> targetId;
+
+    for (int i = 0; i < studentRecords.size(); i++)
+    {
+        if (studentRecords[i].studentId == targetId)
+        {
+            cout << fixed << setprecision(2);
+            cout << studentRecords[i].fullName << "'s average score: "
+                 << calculateAverage(studentRecords[i].assessmentScores) << endl;
+            return;
+        }
+    }
+
+    cout << "Error: Student ID not found." << endl;
+}
+
+int main()
+{
+    vector<Student> studentRecords;
+    int choice;
+
+    do
+    {
+        cout << "\n================================" << endl;
+        cout << "   STUDENT RECORD SYSTEM MENU" << endl;
+        cout << "================================" << endl;
+        cout << "1. Add student" << endl;
+        cout << "2. Display all students" << endl;
+        cout << "3. Calculate average score" << endl;
+        cout << "4. Quit" << endl;
+        cout << "Enter your choice (1-4): ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                addStudent(studentRecords);
+                break;
+
+            case 2:
+                displayStudents(studentRecords);
+                break;
+
+            case 3:
+                calculateStudentAverage(studentRecords);
+                break;
+
+            case 4:
+                cout << "Goodbye!" << endl;
+                break;
+
+            default:
+                cout << "Error: Invalid choice." << endl;
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
+

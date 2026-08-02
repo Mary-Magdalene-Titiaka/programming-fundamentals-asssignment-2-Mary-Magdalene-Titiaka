@@ -46,3 +46,52 @@
 #include <iostream>
 using namespace std;
 
+char getGrade(int earnedScore)
+{
+    if (earnedScore < 0 || earnedScore > 100)
+    {
+        return '\0';
+    }
+    else if (earnedScore >= 80)
+    {
+        return 'A';
+    }
+    else if (earnedScore >= 70)
+    {
+        return 'B';
+    }
+    else if (earnedScore >= 60)
+    {
+        return 'C';
+    }
+    else if (earnedScore >= 50)
+    {
+        return 'D';
+    }
+    else
+    {
+        return 'F';
+    }
+}
+
+int main()
+{
+    int earnedScore;
+
+    cout << "Enter student score (0-100): ";
+    cin >> earnedScore;
+
+    char letterGrade = getGrade(earnedScore);
+
+    if (letterGrade == '\0')
+    {
+        cout << "Error: Score must be between 0 and 100." << endl;
+    }
+    else
+    {
+        cout << "Grade: " << letterGrade << endl;
+    }
+
+    return 0;
+}
+

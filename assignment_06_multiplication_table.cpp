@@ -57,3 +57,55 @@
 #include <iostream>
 using namespace std;
 
+void printTable(int baseValue)
+{
+    cout << "Multiplication Table for " << baseValue << ":" << endl;
+
+    for (int multiplier = 1; multiplier <= 12; multiplier++)
+    {
+        cout << baseValue << " x " << multiplier << " = " << baseValue * multiplier << endl;
+    }
+}
+
+void printTables(int tableLimit)
+{
+    for (int currentValue = 1; currentValue <= tableLimit; currentValue++)
+    {
+        printTable(currentValue);
+
+        if (currentValue < tableLimit)
+        {
+            cout << "---------------------------" << endl;
+        }
+    }
+}
+
+int main()
+{
+    int baseValue, tableLimit;
+
+    cout << "Enter a number: ";
+    cin >> baseValue;
+
+    if (baseValue <= 0)
+    {
+        cout << "Error: Number must be a positive integer." << endl;
+        return 0;
+    }
+
+    printTable(baseValue);
+
+    cout << "\nEnter a number N: ";
+    cin >> tableLimit;
+
+    if (tableLimit <= 0)
+    {
+        cout << "Error: Number must be a positive integer." << endl;
+        return 0;
+    }
+
+    printTables(tableLimit);
+
+    return 0;
+}
+

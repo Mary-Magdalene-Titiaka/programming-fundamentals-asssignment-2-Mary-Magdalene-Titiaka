@@ -48,6 +48,86 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+
 #include <iostream>
 using namespace std;
+
+void printFibonacci(int termCount)
+{
+    if (termCount <= 0)
+    {
+        cout << "Error: Number of terms must be positive." << endl;
+        return;
+    }
+
+    int previous = 0, current = 1, nextTerm;
+
+    cout << "Fibonacci sequence: ";
+
+    for (int i = 1; i <= termCount; i++)
+    {
+        if (i == 1)
+        {
+            cout << previous << " ";
+        }
+        else if (i == 2)
+        {
+            cout << current << " ";
+        }
+        else
+        {
+            nextTerm = previous + current;
+            cout << nextTerm << " ";
+            previous = current;
+            current = nextTerm;
+        }
+    }
+
+    cout << endl;
+}
+
+void checkFibonacci(int targetValue)
+{
+    if (targetValue < 0)
+    {
+        cout << targetValue << " is NOT a Fibonacci number." << endl;
+        return;
+    }
+
+    int previous = 0, current = 1, nextTerm = 0;
+
+    while (nextTerm < targetValue)
+    {
+        nextTerm = previous + current;
+        previous = current;
+        current = nextTerm;
+    }
+
+    if (targetValue == 0 || targetValue == 1 || nextTerm == targetValue)
+    {
+        cout << targetValue << " is a Fibonacci number." << endl;
+    }
+    else
+    {
+        cout << targetValue << " is NOT a Fibonacci number." << endl;
+    }
+}
+
+int main()
+{
+    int termCount, targetValue;
+
+    cout << "How many terms? ";
+    cin >> termCount;
+
+    printFibonacci(termCount);
+
+    cout << "Enter a number to check: ";
+    cin >> targetValue;
+
+    checkFibonacci(targetValue);
+
+    return 0;
+}
+
 

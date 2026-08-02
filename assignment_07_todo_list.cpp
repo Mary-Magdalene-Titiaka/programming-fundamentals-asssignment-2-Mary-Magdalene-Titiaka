@@ -80,3 +80,104 @@
 #include <string>
 using namespace std;
 
+void addTask(vector<string>& taskList)
+{
+    string itemText;
+
+    cout << "Enter task: ";
+    cin.ignore();
+    getline(cin, itemText);
+
+    taskList.push_back(itemText);
+
+    cout << "Task added: \"" << itemText << "\"" << endl;
+}
+
+void viewTasks(vector<string>& taskList)
+{
+    if (taskList.empty())
+    {
+        cout << "Your task list is empty." << endl;
+        return;
+    }
+
+    cout << "Your Tasks:" << endl;
+
+    for (int i = 0; i < taskList.size(); i++)
+    {
+        cout << i + 1 << ". " << taskList[i] << endl;
+    }
+}
+
+void deleteTask(vector<string>& taskList)
+{
+    if (taskList.empty())
+    {
+        cout << "Your task list is empty." << endl;
+        return;
+    }
+
+    viewTasks(taskList);
+
+    int taskNumber;
+
+    cout << "Enter task number to delete: ";
+    cin >> taskNumber;
+
+    if (taskNumber < 1 || taskNumber > taskList.size())
+    {
+        cout << "Error: Invalid task number." << endl;
+        return;
+    }
+
+    string removedTask = taskList[taskNumber - 1];
+
+    taskList.erase(taskList.begin() + taskNumber - 1);
+
+    cout << "Task \"" << removedTask << "\" has been removed." << endl;
+}
+
+int main()
+{
+    vector<string> taskList;
+    int choice;
+
+    do
+    {
+        cout << "\n============================" << endl;
+        cout << "     TO-DO LIST MENU" << endl;
+        cout << "============================" << endl;
+        cout << "1. Add task" << endl;
+        cout << "2. View tasks" << endl;
+        cout << "3. Delete task" << endl;
+        cout << "4. Quit" << endl;
+        cout << "Enter your choice (1-4): ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                addTask(taskList);
+                break;
+
+            case 2:
+                viewTasks(taskList);
+                break;
+
+            case 3:
+                deleteTask(taskList);
+                break;
+
+            case 4:
+                cout << "Goodbye!" << endl;
+                break;
+
+            default:
+                cout << "Error: Invalid choice." << endl;
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
+

@@ -42,3 +42,81 @@
 #include <iostream>
 using namespace std;
 
+int getSum(int values[], int itemCount)
+{
+    int total = 0;
+
+    for (int i = 0; i < itemCount; i++)
+    {
+        total += values[i];
+    }
+
+    return total;
+}
+
+double getAverage(int values[], int itemCount)
+{
+    return (double)getSum(values, itemCount) / itemCount;
+}
+
+int getMaximum(int values[], int itemCount)
+{
+    int largest = values[0];
+
+    for (int i = 1; i < itemCount; i++)
+    {
+        if (values[i] > largest)
+        {
+            largest = values[i];
+        }
+    }
+
+    return largest;
+}
+
+int getMinimum(int values[], int itemCount)
+{
+    int smallest = values[0];
+
+    for (int i = 1; i < itemCount; i++)
+    {
+        if (values[i] < smallest)
+        {
+            smallest = values[i];
+        }
+    }
+
+    return smallest;
+}
+
+int main()
+{
+    int quantity;
+
+    cout << "How many numbers? ";
+    cin >> quantity;
+
+    if (quantity <= 0)
+    {
+        cout << "Error: N must be a positive integer." << endl;
+        return 0;
+    }
+
+    int values[quantity];
+
+    for (int i = 0; i < quantity; i++)
+    {
+        cout << "Enter number " << i + 1 << ": ";
+        cin >> values[i];
+    }
+
+    cout << "\nResults:" << endl;
+    cout << "Sum: " << getSum(values, quantity) << endl;
+    cout << "Average: " << getAverage(values, quantity) << endl;
+    cout << "Maximum: " << getMaximum(values, quantity) << endl;
+    cout << "Minimum: " << getMinimum(values, quantity) << endl;
+
+    return 0;
+}
+
+
